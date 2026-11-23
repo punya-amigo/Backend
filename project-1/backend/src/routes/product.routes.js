@@ -1,5 +1,5 @@
 import {Router} from "express";
-import {createProductController} from "../controller/product.controller.js";
+import {createProductController,getProducts} from "../controller/product.controller.js";
 import {createProductValidator} from "../validator/product.validator.js";
 import { authenticate } from "../middlewares/auth.middleware.js";
 import multer from "multer"
@@ -27,7 +27,7 @@ router.post("/",
 
 upload.array("images"),(req,res,next)=>{
     req.body?.price && (req.body.price=JSON.parse(req.body.price))
-    req.body?.sizes && (req.body.sizes=JSON.parse(req.body.sizes))
+    req.body?.sizes && (req.body.sizes=JSON.parse(req.body.sizes))    
     next()
 },
 
@@ -37,6 +37,8 @@ createProductController
 
 
 )
+
+router.get("/",authenticate,getProducts)
 
 
 export default router
