@@ -17,16 +17,16 @@ const model = new ChatGroq({
 
 
 while(true){
-    const userInput = readline.question("enter your question: ")
+    const userInput = await readline.question("enter your question: ")
 
-    const stream = model.stream([
+    const stream = await model.stream([
         {
             role:"user",
             content:userInput
         }
     ])
 
-    for (const chunk of stream){
+    for await (const chunk of stream){
         process.stdout.write(chunk.content)
     }
 
